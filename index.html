@@ -1,0 +1,443 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TENG: GENERADOR TRIBOELÉCTRICO</title>
+
+<style>
+/* GALERÍA */
+.gallery-title{
+    margin-top:60px;
+    margin-bottom:25px;
+    text-align:center;
+    font-size:28px;
+    color:white;
+    text-shadow:0 0 10px cyan;
+}
+
+.gallery{
+    width:90%;
+    margin:0 auto 50px auto;
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:20px;
+}
+
+.gallery img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:10px;
+    border:2px solid rgba(255,255,255,0.4);
+    box-shadow:0 0 15px rgba(0,255,255,0.4);
+    transition:0.3s;
+}
+
+.gallery img:hover{
+    transform:scale(1.03);
+}
+.autores{
+    position:absolute;
+    top:15px;
+    right:20px;
+    text-align:right;
+    font-size:16px;
+    line-height:1.5;
+    color:white;
+    text-shadow:0 0 5px rgba(0,255,255,0.6);
+    z-index:10;
+}
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    color:white;
+    overflow-x:hidden;
+    overflow-y:auto;
+    background:linear-gradient(-45deg,#061a14,#062b4d,#0b3d2e,#020b14);
+    background-size:400% 400%;
+    animation:bgMove 14s ease infinite;
+}
+
+@keyframes bgMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* EFECTOS */
+.layer{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+}
+
+/* RAYOS */
+.lightning{
+    position:absolute;
+    font-size:22px;
+    opacity:0;
+    animation:fallLightning linear infinite;
+}
+
+@keyframes fallLightning{
+    0%{
+        transform:translateY(-10vh);
+        opacity:0;
+    }
+    10%{
+        opacity:1;
+    }
+    100%{
+        transform:translateY(110vh);
+        opacity:0;
+    }
+}
+
+/* HOJAS */
+.leaf{
+    position:absolute;
+    font-size:18px;
+    opacity:0;
+    animation:fallLeaf linear infinite;
+}
+
+@keyframes fallLeaf{
+    0%{
+        transform:translateY(-10vh) rotate(0deg);
+        opacity:0;
+    }
+    10%{
+        opacity:1;
+    }
+    100%{
+        transform:translateY(110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* CONTENIDO */
+.container{
+    position:relative;
+    z-index:2;
+    padding:15px;
+    text-align:center;
+}
+
+/* LOGO */
+.logo{
+    width:160px;
+    height:160px;
+    margin:auto;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.logo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:10px;
+    filter:drop-shadow(0 0 12px cyan);
+}
+
+/* TITULO */
+h1{
+    margin:10px 0;
+}
+
+/* INTRO */
+.intro{
+    width:80%;
+    margin:15px auto;
+    border:2px solid rgba(255,255,255,0.5);
+    padding:15px;
+    text-align:justify;
+    line-height:1.5;
+    font-size:16px;
+}
+
+/* GRID 2x2 */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:15px;
+    width:70%;
+    margin:40px auto 0 auto;
+}
+
+.tab-btn{
+    background:rgba(0,0,0,0.5);
+    border:1px solid rgba(255,255,255,0.3);
+    padding:18px;
+    cursor:pointer;
+    border-radius:8px;
+    transition:0.3s;
+    color:white;
+    font-size:18px;
+}
+
+.tab-btn:hover{
+    transform:scale(1.05);
+    background:rgba(255,255,255,0.15);
+}
+
+/* MODAL */
+.modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.85);
+    z-index:5;
+    justify-content:center;
+    align-items:center;
+}
+
+.modal-content{
+    width:70%;
+    max-height:85vh;
+    overflow-y:auto;
+    background:rgba(10,20,30,0.95);
+    padding:20px;
+    border-radius:10px;
+    text-align:center;
+}
+
+/* Scroll personalizado */
+.modal-content::-webkit-scrollbar{
+    width:10px;
+}
+
+.modal-content::-webkit-scrollbar-track{
+    background:rgba(255,255,255,0.1);
+    border-radius:10px;
+}
+
+.modal-content::-webkit-scrollbar-thumb{
+    background:rgba(0,255,255,0.6);
+    border-radius:10px;
+}
+
+.modal-content::-webkit-scrollbar-thumb:hover{
+    background:rgba(0,255,255,0.9);
+}
+
+.photo{
+    margin-bottom:15px;
+    text-align:center;
+}
+
+.photo img{
+    width:100%;
+    max-width:650px;
+    height:auto;
+    border-radius:10px;
+    border:2px solid rgba(255,255,255,0.4);
+}
+
+.close{
+    margin-top:10px;
+    padding:8px 15px;
+    background:crimson;
+    display:inline-block;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+#info{
+    white-space:pre-line;
+    line-height:1.6;
+    text-align:justify;
+}
+</style>
+</head>
+
+<body>
+
+<div class="autores">
+    Soto Navarro Diana Lizeth<br>
+    López Zarate Felipe Yamil
+</div>
+
+<div id="lightningLayer" class="layer"></div>
+<div id="leafLayer" class="layer"></div>
+
+<div class="container">
+
+    <div class="logo">
+    <img src="https://media.discordapp.net/attachments/997306514727514132/1517367908467085352/8_sin_titulo_20260618211119.png?ex=6a36067c&is=6a34b4fc&hm=48e79f39d993c01289269f59e3077170834b9e1bd117c3ddede7c37164c111dc&=&format=webp&quality=lossless&width=800&height=800" alt="Logo TENG" width="800">
+</div>
+
+    <h1>TENG: GENERADOR TRIBOELÉCTRICO</h1>
+
+    <div class="intro">
+    El objetivo del proyecto es desarrollar un prototipo a través del fenómeno triboeléctrico. La palabra triboelectricidad deriva del griego tribos que significa «frotar», por lo que es un fenómeno que ocurre cuando dos materiales diferentes entran en contacto y luego se frotan o separan. La triboelectricidad sucede debido a las diferencias en la afinidad electrónica de los materiales (Figura 1), provocando que los electrones se transfieran de uno al otro y, en consecuencia, ocurra un desplazamiento de cargas. El desplazamiento de cargas crea una diferencia de potencial, o voltaje, que se puede aprovechar para encender luces LED, calculadoras, y demás dispositivos eléctricos de bajo consumo. 
+</div>
+
+<div class="intro-image">
+    <img src="https://cdn.discordapp.com/attachments/997306514727514132/1517409562699890838/Captura_de_pantalla_2026-06-18_233255.png?ex=6a362d47&is=6a34dbc7&hm=6af796b9b17913f56173e817d2413f8fdedba25af5d88d824cb7e64b99c85774&"
+         alt="Imagen de introducción"
+         width="350">
+</div>
+
+<div class="grid">
+    <div class="tab-btn" onclick="openTab(1)">Propósito</div>
+    <div class="tab-btn" onclick="openTab(2)">Descripción y desarrollo del aparato</div>
+    <div class="tab-btn" onclick="openTab(3)">Modelaje 3D</div>
+    <div class="tab-btn" onclick="openTab(4)">Resultados</div>
+</div>
+
+</div>
+
+<div class="modal" id="modal">
+    <div class="modal-content">
+
+        <h2 id="title"></h2>
+
+        <div class="photo">
+            <img id="sectionImage" src="" alt="Imagen de la sección">
+        </div>
+
+        <p id="info"></p>
+
+        <div class="close" onclick="closeTab()">Cerrar</div>
+
+    </div>
+</div>
+
+<h2 class="gallery-title">IMÁGENES DE NUESTRO TRABAJO</h2>
+
+<div class="gallery">
+    <img src="https://media.discordapp.net/attachments/997306514727514132/1517428316678918204/IMG-20260618-WA0025.jpg?ex=6a363ebf&is=6a34ed3f&hm=22891cdbd2d76d0518c70d94398739f465203ead0a9f32706b65746951d8abf5&=&format=webp&width=990&height=743" alt="Imagen 1">
+    <img src="https://media.discordapp.net/attachments/997306514727514132/1517428316326461460/IMG-20260618-WA0026.jpg?ex=6a363ebf&is=6a34ed3f&hm=7dc7c12fec5a25b9d8d4bc81cf5fccb803c29b96ed92c68f9ca0269e25acd369&=&format=webp&width=990&height=743" alt="Imagen 2">
+    <img src="https://media.discordapp.net/attachments/997306514727514132/1517428315965620264/IMG-20260618-WA0024.jpg?ex=6a363ebe&is=6a34ed3e&hm=5fd155373d203cf56f79aed739fc892e98dd5767350a15cfd195c30659688c4a&=&format=webp&width=990&height=743" alt="Imagen 3">
+    <img src="https://cdn.discordapp.com/attachments/997306514727514132/1517429229464195142/IMG-20260518-WA0046.jpg?ex=6a363f98&is=6a34ee18&hm=351619fb9c27d643d53cde7d174dea190aeaa7c03ecc11be39845c2862e6c46c&" alt="Imagen 4">
+    <img src="IMAGEN 5" alt="Imagen 5">
+    <img src="IMAGEN 6" alt="Imagen 6">
+</div>
+
+<script>
+
+function openTab(n){
+
+    document.getElementById("modal").style.display = "flex";
+
+    if(n === 1){
+
+        document.getElementById("title").innerText = "Propósito";
+
+        document.getElementById("sectionImage").src =
+        "https://cdn.discordapp.com/attachments/997306514727514132/1517424789461925928/13319781.gif?ex=6a363b76&is=6a34e9f6&hm=b74b1bae0ee3c148c42484e8df281dd37ed4a8507b8820faf52f052f2620f3b3&";
+
+        document.getElementById("info").innerText =
+        "El propósito de este proyecto es impulsar las energías renovables, dando una segunda vida a objetos de un solo uso que son fáciles de conseguir y, sobre todo, contaminantes para el medio ambiente. Igualmente, evitar el uso de baterías en dispositivos de bajo consumo mediante la generación de electricidad a partir de la energía mecánica y el efecto triboeléctrico.";
+    }
+
+    if(n === 2){
+
+        document.getElementById("title").innerText =
+        "Descripción y desarrollo del aparato";
+
+        document.getElementById("sectionImage").src =
+        "https://cdn.discordapp.com/attachments/997306514727514132/1517423037807460483/IMG_20260619_005636.png?ex=6a3639d4&is=6a34e854&hm=cbd6e22977e468421ab908079f9d35bb9b30a4ffb7e99ce92f6780799b779651&";
+
+        document.getElementById("info").innerText =
+        "Un generador triboeléctrico (Figura 2) consiste en dos láminas de materiales con afinidad electrónica opuesta y un medio por el cual los electrones puedan fluir. El generador funciona por medio del contacto y separación de ambos materiales que provoca energía alterna, el cobre permite la conducción de la energía entre el material electronegativo y el material electropositivo. En el primer aparato elaborado en este proyecto se emplearon hojas de plátano deshidratadas y poliestireno (plato desechable) como material electropositivo y electronegativo, respectivamente. Además, para la mejora del proyecto, se implementaron materiales orgánicos como la cáscara de papa y café (como material electropositivo), y fomi y silicón (como material electronegativo). Asimismo, como primer medio conductor para el flujo de electrones, se utilizaron plafones de yeso y se recubrieron con cinta de cobre, en el nuevo modelo se optó por placas fenólicas para una mayor eficiencia y ahorro de cobre. El material conductor puede ser también papel aluminio, sin embargo, es más recomendable usar cobre para una mejor conductividad eléctrica. En un primer prototipo se usaron hojas de maíz en lugar de hojas de plátano, sin embargo, estas resultaron más difíciles de adherir a una superficie plana. Luego realizamos pruebas de voltaje, ya que nuestro objetivo era fabricar un generador ecológico. El efecto de la humedad en el prototipo se determinó realizando pruebas con hoja de plátano fresca, hervida y deshidratada al sol. En cada una de estas se tomaron lecturas del voltaje donde se obtuvieron 0.2 voltios, 0.25 voltios y 0.54 voltios, respectivamente. Todo esto en un generador triboeléctrico de 10 por 10 centímetros, utilizando como segundo material el unicel, el fomi y silicón. El tamaño de las placas se modificó posteriormente a 25 por 20 centímetros para tener una mayor superficie de contacto entre las placas. Para el nuevo prototipo decidimos utilizar cáscara de papa y café, ambos deshidratados para mantener la eficiencia eléctrica observada en la hoja de plátano. Además, se empleó una mezcla de Resistol y polvo de grafito (Figura 3). Elaboramos las placas con y sin esta mezcla con el fin de comparar cual da mayor voltaje. Ocupamos los rayos UV del sol y la pistola de aire caliente para quitar la humedad, esto permitió aumentar el voltaje generado ya que evita que las moléculas de agua se “roben” los electrones. Si en las placas se acumula humedad no se permite la conducción de energía requerida ni existe el alcance de voltaje esperado. Al usar pegamento liquido se produce mayor humedad, sin embargo, esto no afecta a la conductividad si se deja secar adecuadamente. El pegamento líquido permite mezclar fácilmente con grafito y adhiere bien los diversos materiales. Finalmente, se colocó un puente de diodos para rectificar la corriente alterna generada por el sistema y así obtener corriente directa. Asimismo, se incorporaron dos capacitores con el propósito de almacenar los pulsos de voltaje producidos durante el funcionamiento. Cabe mencionar que este circuito corresponde únicamente a un prototipo inicial que cambiará según las necesidades del proyecto. (Figura 4). De esta manera, no solo se aprovecha el voltaje generado durante el contacto entre las superficies, sino también el producido durante su separación, permitiendo un mejor aprovechamiento de la energía generada en cada ciclo.";
+    }
+
+    if(n === 3){
+
+        document.getElementById("title").innerText =
+        "Modelaje 3D";
+
+        document.getElementById("sectionImage").src =
+        "https://cdn.discordapp.com/attachments/997306514727514132/1517415670994964591/Captura_de_pantalla_2026-06-18_232246.png?ex=6a3632f8&is=6a34e178&hm=148e25e89773e839a9b154e501f00f04b411c03ba63d4e567c363785c2db8355&";
+
+        document.getElementById("info").innerText =
+        "En el último prototipo, para facilitar la separación y unión de las placas se diseñó en software de modelado 3D una base que permite que con un toque las placas hacer contacto y, posteriormente, con el mismo mecanismo separar. Está base se imprimió en plástico PLA para facilitar el contacto y separación. (Figuras 5, 6 y 7). Estas placas fueron diseñadas y modeladas en el programa Fusion 360 perteneciente a Autodesk con medidas especificas para las placas con un cuadro central de 10x10cm y las más pequeñas de 5x5cm con un grosor de 2cm. Estas piezas se diseñan primero en 2D y posterior a eso se extruyen para darle su dimensión 3D y enviarse a imprimir como un archivo STL a una impresora 3D.";
+    }
+
+    if(n === 4){
+
+        document.getElementById("title").innerText =
+        "Resultados";
+
+        document.getElementById("sectionImage").src =
+        "https://cdn.discordapp.com/attachments/997306514727514132/1517418448664268870/Captura_de_pantalla_2026-06-19_003857.png?ex=6a36358e&is=6a34e40e&hm=20ba883206cc813aed108adf593b34db43eb8fbe43a69de55a5938fdd0817656&";
+
+        document.getElementById("info").innerText =
+        "Para cuantificar los picos de voltaje obtenidos durante el funcionamiento del generador, ocupamos un osciloscopio con puntas de alta impedancia. Al probar el generador nos mostró las ondas de voltaje con mayor impedancia, logramos observar el voltaje real de las placas, el mayor fue de 280 V, con bajo amperaje. La magnitud de la corriente eléctrica se desconoce debido a que los multímetros que tenemos no son suficientemente precisos para medir valores tan pequeños. Llegamos a medir picos de voltaje de hasta 20 voltios utilizando un multímetro convencional. El voltaje no es constante por sí solo, ya que el intercambio de electrones tampoco lo es. Además, el sistema genera corriente alterna y no corriente continua. Sin embargo, empleando el osciloscopio, los resultados fueron los mostrados en la tabla. El voltaje varía principalmente por dos factores. El primero es la fuerza aplicada: mientras mayor sea la presión ejercida, se genera un ligero aumento en el voltaje. Sin embargo, el segundo factor, que es la velocidad con la que se realiza el contacto y la separación de las placas, resulta más importante, ya que, al incrementarse la velocidad, el intercambio de electrones ocurre con mayor rapidez, generando más pulsos de voltaje por minuto. Logramos encender un LED de manera que su luz fuera apreciable incluso en un ambiente con buena iluminación. En una habitación más oscura, conseguimos encender tres LEDs conectados en paralelo. ¿Por qué no se pueden encender una tablilla entera de luces led? Esto se debe al poco amperaje que hay, a pesar de tener picos altos de voltaje el amperaje se da en microamperios, los cuales no abastecen para encender una gran cantidad de leds a la vez. Por ese motivo, su función principal, se da en los sensores. El uso de un puente rectificador permitió convertir la corriente alterna en corriente continua. Además, tras la rectificación se obtuvo una medición más estable y aprovechable del voltaje. Se proponen diversas aplicaciones para este generador, como la implementación de placas que puedan colocarse en zonas de alto tránsito peatonal para generar electricidad. Esto podría ser especialmente útil en comunidades rurales debido a su bajo costo de producción. También podría instalarse en zonas con vibraciones constantes, como vehículos o cerca de maquinaria industrial. Consideramos que, si se logra resolver el problema del bajo amperaje, este sistema podría llegar a utilizarse para alimentar viviendas o incluso centros comerciales. Este proyecto podría generar un impacto positivo en comunidades rurales que no tienen acceso a redes eléctricas o que no pueden costear un servicio convencional de electricidad. Los TENG presentan una clara ventaja como sensores frente a los sensores convencionales, ya que pueden funcionar de manera autónoma sin necesidad de una fuente externa de energía, aprovechando directamente la energía mecánica del entorno, como el movimiento o las vibraciones. Esto reduce el uso de baterías, disminuyendo costos de mantenimiento y evitando la generación de residuos contaminantes. Además, su capacidad para detectar cambios en presión, contacto o movimiento los hace altamente sensibles y versátiles. En términos ambientales, su implementación contribuye a un impacto positivo al fomentar tecnologías más sostenibles, reducir el consumo energético y aprovechar fuentes de energía que normalmente se desperdician, lo que los convierte en una alternativa más ecológica y eficiente.";
+    }
+}
+
+function closeTab(){
+    document.getElementById("modal").style.display = "none";
+}
+
+/* RAYOS */
+const lightningLayer = document.getElementById("lightningLayer");
+
+function createLightning(){
+
+    const bolt = document.createElement("div");
+
+    bolt.classList.add("lightning");
+    bolt.innerText = "⚡";
+
+    bolt.style.left = Math.random() * window.innerWidth + "px";
+    bolt.style.animationDuration = (2 + Math.random() * 3) + "s";
+    bolt.style.fontSize = (18 + Math.random() * 22) + "px";
+
+    lightningLayer.appendChild(bolt);
+
+    setTimeout(()=>{
+        bolt.remove();
+    },6000);
+}
+
+setInterval(createLightning,150);
+
+/* HOJAS */
+const leafLayer = document.getElementById("leafLayer");
+const leaves = ["🍃","🍂","🌿"];
+
+function createLeaf(){
+
+    const leaf = document.createElement("div");
+
+    leaf.classList.add("leaf");
+
+    leaf.innerText =
+    leaves[Math.floor(Math.random()*leaves.length)];
+
+    leaf.style.left =
+    Math.random() * window.innerWidth + "px";
+
+    leaf.style.animationDuration =
+    (4 + Math.random()*6) + "s";
+
+    leaf.style.fontSize =
+    (14 + Math.random()*20) + "px";
+
+    leafLayer.appendChild(leaf);
+
+    setTimeout(()=>{
+        leaf.remove();
+    },10000);
+}
+
+setInterval(createLeaf,250);
+
+</script>
+
+</body>
+</html>
+```
